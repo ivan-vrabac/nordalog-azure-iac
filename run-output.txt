@@ -1,0 +1,2711 @@
+
+=== 18:08:14 0 Providers and extensions ===
+WARNING: No stable version of 'containerapp' to install. Preview versions allowed.
+WARNING: The installed extension 'containerapp' is in preview.
+
+=== 18:08:44 1 Azure Policy (allowed regions, mandatory tags on resource groups) ===
+
+=== 18:08:52 2 Resource group ===
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod",
+  "location": "francecentral",
+  "managedBy": null,
+  "name": "nordalog-rg-prod",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Resources/resourceGroups"
+}
+
+=== 18:08:55 3 Department managed identities, custom role, role assignments ===
+{
+  "assignmentRestrictions": {
+    "providers": []
+  },
+  "clientId": "e1655288-3d06-4ca5-b4a0-46205cd1099c",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/nordalog-id-razvoj",
+  "isolationScope": "None",
+  "location": "francecentral",
+  "name": "nordalog-id-razvoj",
+  "principalId": "27dd4e99-b16e-498d-b324-277b46e605b5",
+  "resourceGroup": "nordalog-rg-prod",
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+}
+{
+  "assignmentRestrictions": {
+    "providers": []
+  },
+  "clientId": "c369092a-554a-458d-aaf9-8cefe28c17db",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/nordalog-id-dispeceri",
+  "isolationScope": "None",
+  "location": "francecentral",
+  "name": "nordalog-id-dispeceri",
+  "principalId": "145cff8d-85cc-4359-9a6d-18ae466aad90",
+  "resourceGroup": "nordalog-rg-prod",
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+}
+{
+  "assignmentRestrictions": {
+    "providers": []
+  },
+  "clientId": "77421c9a-956a-4c11-a9e4-bf55879c0aea",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/nordalog-id-podrska",
+  "isolationScope": "None",
+  "location": "francecentral",
+  "name": "nordalog-id-podrska",
+  "principalId": "2219a7fc-b2fa-4607-ae5f-2f794e1924da",
+  "resourceGroup": "nordalog-rg-prod",
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+}
+{
+  "assignmentRestrictions": {
+    "providers": []
+  },
+  "clientId": "82ee847a-0425-4c23-84da-f2ad914d3735",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/nordalog-id-admini",
+  "isolationScope": "None",
+  "location": "francecentral",
+  "name": "nordalog-id-admini",
+  "principalId": "a4f8a7a3-6999-4c63-9bab-8dd40906f791",
+  "resourceGroup": "nordalog-rg-prod",
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+}
+{
+  "assignableScopes": [
+    "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod"
+  ],
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:09:14.357012+00:00",
+  "description": "Support can view resources and start, restart and deallocate VMs",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/ad49cc92-deeb-4c73-94df-dfd5929991fc",
+  "name": "ad49cc92-deeb-4c73-94df-dfd5929991fc",
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.Compute/virtualMachines/read",
+        "Microsoft.Compute/virtualMachines/start/action",
+        "Microsoft.Compute/virtualMachines/restart/action",
+        "Microsoft.Compute/virtualMachines/deallocate/action",
+        "Microsoft.Resources/subscriptions/resourceGroups/read",
+        "Microsoft.Network/*/read"
+      ],
+      "condition": null,
+      "conditionVersion": null,
+      "dataActions": [],
+      "notActions": [],
+      "notDataActions": []
+    }
+  ],
+  "roleName": "nordalog-support-vm-operator",
+  "roleType": "CustomRole",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:09:14.357012+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:09:52.980078+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Authorization/roleAssignments/017e7b19-16c7-4552-8509-76ecbc2c6fa8",
+  "name": "017e7b19-16c7-4552-8509-76ecbc2c6fa8",
+  "principalId": "27dd4e99-b16e-498d-b324-277b46e605b5",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:09:53.326084+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:10:00.173954+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Authorization/roleAssignments/4c3bd96f-b19c-4cbe-a31b-4207daef90af",
+  "name": "4c3bd96f-b19c-4cbe-a31b-4207daef90af",
+  "principalId": "145cff8d-85cc-4359-9a6d-18ae466aad90",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:10:00.461961+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:10:15.029163+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Authorization/roleAssignments/58909595-1225-4feb-9b60-92f5d93cda30",
+  "name": "58909595-1225-4feb-9b60-92f5d93cda30",
+  "principalId": "2219a7fc-b2fa-4607-ae5f-2f794e1924da",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/ad49cc92-deeb-4c73-94df-dfd5929991fc",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:10:15.359170+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:10:21.578463+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Authorization/roleAssignments/a0ac65dc-0622-4725-af01-55bb3d08613d",
+  "name": "a0ac65dc-0622-4725-af01-55bb3d08613d",
+  "principalId": "a4f8a7a3-6999-4c63-9bab-8dd40906f791",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:10:21.896469+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:10:28.661656+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleAssignments/16ff9501-0c2a-4cdc-a7d3-1deb945ef954",
+  "name": "16ff9501-0c2a-4cdc-a7d3-1deb945ef954",
+  "principalId": "a4f8a7a3-6999-4c63-9bab-8dd40906f791",
+  "principalType": "ServicePrincipal",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:10:29.064667+00:00"
+}
+
+=== 18:10:31 4 NAT gateway, NSGs, VNet and subnets ===
+WARNING: [Coming breaking change] In the coming release, the default behavior will be changed as follows when sku is Standard and zone is not provided: For zonal regions, you will get a zone-redundant IP indicated by zones:["1","2","3"]; For non-zonal regions, you will get a non zone-redundant IP indicated by zones:null.
+{
+  "publicIp": {
+    "ddosSettings": {
+      "protectionMode": "VirtualNetworkInherited"
+    },
+    "etag": "W/\"51410aa6-3b1d-4d73-85c1-f530b1703f9f\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/publicIPAddresses/nordalog-pip-nat-prod",
+    "idleTimeoutInMinutes": 4,
+    "ipAddress": "51.103.113.183",
+    "ipTags": [],
+    "location": "francecentral",
+    "name": "nordalog-pip-nat-prod",
+    "provisioningState": "Succeeded",
+    "publicIPAddressVersion": "IPv4",
+    "publicIPAllocationMethod": "Static",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "35bced8a-815a-4cfe-ab9e-fe4654837d2f",
+    "sku": {
+      "name": "Standard",
+      "tier": "Regional"
+    },
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/publicIPAddresses"
+  }
+}
+{
+  "etag": "W/\"842eee61-d7b4-4bdd-a8de-23ba85728514\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/natGateways/nordalog-nat-prod",
+  "idleTimeoutInMinutes": 4,
+  "location": "francecentral",
+  "name": "nordalog-nat-prod",
+  "provisioningState": "Succeeded",
+  "publicIpAddresses": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/publicIPAddresses/nordalog-pip-nat-prod",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "resourceGroup": "nordalog-rg-prod",
+  "resourceGuid": "031bb575-5380-44e1-82d7-069cf2bf38b5",
+  "sku": {
+    "name": "Standard"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Network/natGateways"
+}
+{
+  "NewNSG": {
+    "defaultSecurityRules": [
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/AllowVnetInBound",
+        "name": "AllowVnetInBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from azure load balancer",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+        "name": "AllowAzureLoadBalancerInBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "AzureLoadBalancer",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all inbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/DenyAllInBound",
+        "name": "DenyAllInBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/AllowVnetOutBound",
+        "name": "AllowVnetOutBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to Internet",
+        "destinationAddressPrefix": "Internet",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/AllowInternetOutBound",
+        "name": "AllowInternetOutBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all outbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/defaultSecurityRules/DenyAllOutBound",
+        "name": "DenyAllOutBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      }
+    ],
+    "etag": "W/\"759ffd05-f08e-495f-8e1a-11849cbae227\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod",
+    "location": "francecentral",
+    "name": "nordalog-nsg-frontend-prod",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "225eaa91-cf92-4996-ae10-1b0600ab2eab",
+    "securityRules": [],
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/networkSecurityGroups"
+  }
+}
+{
+  "NewNSG": {
+    "defaultSecurityRules": [
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/AllowVnetInBound",
+        "name": "AllowVnetInBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from azure load balancer",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+        "name": "AllowAzureLoadBalancerInBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "AzureLoadBalancer",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all inbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/DenyAllInBound",
+        "name": "DenyAllInBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/AllowVnetOutBound",
+        "name": "AllowVnetOutBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to Internet",
+        "destinationAddressPrefix": "Internet",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/AllowInternetOutBound",
+        "name": "AllowInternetOutBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all outbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/defaultSecurityRules/DenyAllOutBound",
+        "name": "DenyAllOutBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      }
+    ],
+    "etag": "W/\"b3ad4fd8-cc26-463b-a22c-2d56ea9212b5\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod",
+    "location": "francecentral",
+    "name": "nordalog-nsg-backend-prod",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "f529ed11-b840-4b3d-969c-f76867e7604c",
+    "securityRules": [],
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/networkSecurityGroups"
+  }
+}
+{
+  "NewNSG": {
+    "defaultSecurityRules": [
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/AllowVnetInBound",
+        "name": "AllowVnetInBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow inbound traffic from azure load balancer",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+        "name": "AllowAzureLoadBalancerInBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "AzureLoadBalancer",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all inbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/DenyAllInBound",
+        "name": "DenyAllInBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+        "destinationAddressPrefix": "VirtualNetwork",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/AllowVnetOutBound",
+        "name": "AllowVnetOutBound",
+        "priority": 65000,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "VirtualNetwork",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Allow",
+        "description": "Allow outbound traffic from all VMs to Internet",
+        "destinationAddressPrefix": "Internet",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/AllowInternetOutBound",
+        "name": "AllowInternetOutBound",
+        "priority": 65001,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      },
+      {
+        "access": "Deny",
+        "description": "Deny all outbound traffic",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Outbound",
+        "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/defaultSecurityRules/DenyAllOutBound",
+        "name": "DenyAllOutBound",
+        "priority": 65500,
+        "protocol": "*",
+        "provisioningState": "Succeeded",
+        "resourceGroup": "nordalog-rg-prod",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": [],
+        "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules"
+      }
+    ],
+    "etag": "W/\"04661ed0-8f60-447e-9fc1-cca8e6048824\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod",
+    "location": "francecentral",
+    "name": "nordalog-nsg-management-prod",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "5c25ba3e-51ad-4475-8c21-38e7c554bcd8",
+    "securityRules": [],
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/networkSecurityGroups"
+  }
+}
+{
+  "access": "Allow",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "80",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"9f071ffd-a56d-4271-b1a6-4ece493a6c88\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/securityRules/Allow-HTTP-HTTPS",
+  "name": "Allow-HTTP-HTTPS",
+  "priority": 100,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "sourceAddressPrefix": "Internet",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}
+{
+  "access": "Allow",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "22",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"b3f83443-4eda-4a0a-a733-69a224df7669\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/securityRules/Allow-SSH-from-management",
+  "name": "Allow-SSH-from-management",
+  "priority": 110,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "sourceAddressPrefix": "10.16.3.0/24",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}
+{
+  "access": "Deny",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "22",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"b710a94c-163d-47be-8d00-eb12dc6bd7e5\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod/securityRules/Deny-SSH-RDP-Internet",
+  "name": "Deny-SSH-RDP-Internet",
+  "priority": 200,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "sourceAddressPrefix": "Internet",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}
+{
+  "access": "Allow",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "443",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"e038725c-b7ee-4b75-9427-930e24b4b4d7\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod/securityRules/Allow-Frontend-Storage",
+  "name": "Allow-Frontend-Storage",
+  "priority": 100,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "sourceAddressPrefix": "10.16.1.0/24",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}
+{
+  "access": "Deny",
+  "destinationAddressPrefix": "*",
+  "destinationAddressPrefixes": [],
+  "destinationPortRange": "22",
+  "destinationPortRanges": [],
+  "direction": "Inbound",
+  "etag": "W/\"5a65f353-f9fc-4862-8182-d1590d2e74a5\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod/securityRules/Deny-SSH-RDP-Internet",
+  "name": "Deny-SSH-RDP-Internet",
+  "priority": 200,
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "sourceAddressPrefix": "Internet",
+  "sourceAddressPrefixes": [],
+  "sourcePortRange": "*",
+  "sourcePortRanges": [],
+  "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+}
+{
+  "newVNet": {
+    "addressSpace": {
+      "addressPrefixes": [
+        "10.16.0.0/16"
+      ]
+    },
+    "enableDdosProtection": false,
+    "etag": "W/\"bfd85d26-c471-482f-bfa0-4d5948572c10\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod",
+    "location": "francecentral",
+    "name": "nordalog-vnet-prod",
+    "privateEndpointVNetPolicies": "Disabled",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "17a6addc-6584-4b60-9414-c851ed3fdc03",
+    "subnets": [],
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/virtualNetworks",
+    "virtualNetworkPeerings": []
+  }
+}
+{
+  "addressPrefix": "10.16.1.0/24",
+  "delegations": [],
+  "etag": "W/\"976a0d36-c57f-4ade-a24f-a3422b4881df\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/frontend",
+  "name": "frontend",
+  "natGateway": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/natGateways/nordalog-nat-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "networkSecurityGroup": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-frontend-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "privateEndpointNetworkPolicies": "Disabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
+{
+  "addressPrefix": "10.16.2.0/24",
+  "delegations": [],
+  "etag": "W/\"0b1c71d0-8ee1-4fc1-a895-3e3fb6db1bd7\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/backend",
+  "name": "backend",
+  "networkSecurityGroup": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-backend-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "privateEndpointNetworkPolicies": "Disabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
+{
+  "addressPrefix": "10.16.3.0/24",
+  "delegations": [],
+  "etag": "W/\"3978883f-6bc6-472e-95c4-91cabffc82d4\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/management",
+  "name": "management",
+  "networkSecurityGroup": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkSecurityGroups/nordalog-nsg-management-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "privateEndpointNetworkPolicies": "Disabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
+
+=== 18:11:55 5 Log Analytics workspace, Key Vault, self-signed certificate ===
+{
+  "createdDate": "2026-12-01T21:13:26.4798686Z",
+  "customerId": "ac1957be-73c2-418d-b00e-bd5e90ac9119",
+  "etag": "\"b809a7ca-0000-0e00-0000-6b105f7d0000\"",
+  "features": {
+    "enableLogAccessUsingOnlyResourcePermissions": true,
+    "legacy": 0,
+    "searchVersion": 1
+  },
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod",
+  "location": "francecentral",
+  "modifiedDate": "2026-12-02T18:12:13.995117Z",
+  "name": "nordalog-log-prod",
+  "provisioningState": "Succeeded",
+  "publicNetworkAccessForIngestion": "Enabled",
+  "publicNetworkAccessForQuery": "Enabled",
+  "resourceGroup": "nordalog-rg-prod",
+  "retentionInDays": 30,
+  "sku": {
+    "lastSkuUpdate": "2026-12-01T21:13:26.4798686Z",
+    "name": "PerGB2018"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.OperationalInsights/workspaces",
+  "workspaceCapping": {
+    "dailyQuotaGb": -1.0,
+    "dataIngestionStatus": "RespectQuota",
+    "quotaNextResetTime": "2026-12-03T17:00:00Z"
+  }
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.KeyVault/vaults/nordalog-kv-prod-16fc",
+  "location": "francecentral",
+  "name": "nordalog-kv-prod-16fc",
+  "properties": {
+    "accessPolicies": [],
+    "createMode": null,
+    "enablePurgeProtection": null,
+    "enableRbacAuthorization": true,
+    "enableSoftDelete": true,
+    "enabledForDeployment": false,
+    "enabledForDiskEncryption": false,
+    "enabledForTemplateDeployment": false,
+    "hsmPoolResourceId": null,
+    "networkAcls": null,
+    "privateEndpointConnections": null,
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled",
+    "sku": {
+      "family": "A",
+      "name": "standard"
+    },
+    "softDeleteRetentionInDays": 90,
+    "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+    "vaultUri": "https://nordalog-kv-prod-16fc.vault.azure.net/"
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:13:19.384000+00:00",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:13:19.384000+00:00",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.KeyVault/vaults"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:14:31.767530+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.KeyVault/vaults/nordalog-kv-prod-16fc/providers/Microsoft.Authorization/roleAssignments/c275067e-323f-469a-9a9d-d420fdaa2a7a",
+  "name": "c275067e-323f-469a-9a9d-d420fdaa2a7a",
+  "principalId": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "principalType": "User",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/a4417e6f-fecd-4de8-b567-7b0420556985",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.KeyVault/vaults/nordalog-kv-prod-16fc",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:14:32.042537+00:00"
+}
+{
+  "cancellationRequested": false,
+  "csr": "MIICqTCCAZECAQAwGTEXMBUGA1UEAxMObm9yZGFsb2cubG9jYWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCgt4zO5seutdnR7N8jI6ByvRZy0MUI5u8u1m38CCOtBxNOxQRgMzlDAsVjk2wdozS0C+ZrL75pcssHg3z5B1mVawJQ2J91Hq3bBPjRnR4WM1D3NOxRZhTWkeccaDSOMeS29wHQQ/bNywxXFwQtN6FlkevqvQr+NlLYsjsq8R1Ve/xwf1DnxrCBexsvBIoNIkLKGa7ku+oLIHdQPP6On8PKIKLG8pAaWI3ym7iBgNujwcjxujPpJ2ZTBYEn5lvL0d+S2MB0hdTp5Z1YMcZ/xUR71+nxcsqhzT4GD8ZZLzQRPNlBuE5FMrXmAIDWltv1ycXFBe+iCjNmPebtH1DLvmUdAgMBAAGgSzBJBgkqhkiG9w0BCQ4xPDA6MA4GA1UdDwEB/wQEAwIBvjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwCQYDVR0TBAIwADANBgkqhkiG9w0BAQsFAAOCAQEAEpMmWpV7KmTxQdv4oPFzbUxKCsJLvDg5pn8Wr5P5vrFBnwGXhmYbnOZzpllSzylD+2OioECacASazBzcglrjoMygYxSEheWsRfxVC5jTp2j9Pycyvy7CogL9Yvy/1Ksb/sAGzeJbOwm/4W0nypsbr9Z7SGkXheQPbXSaR3qR6OejytCjxsdu4en4IdVwXSBl9WgHib6PP4H6fU8fojTxBL7b5ggpR3sFsLPNc5mwi/yuVlTQBgzhXtLn30J2z9ojsPQ4lynG6+7PUxTekklx0duIH8NQfsWDoXFawrVBY9s7mpwM3GmoI5wKCC34M3RUD+VRLOQVzHXuV+JFxoRO4A==",
+  "error": null,
+  "id": "https://nordalog-kv-prod-16fc.vault.azure.net/certificates/nordalog-cert/pending",
+  "issuerParameters": {
+    "certificateTransparency": null,
+    "certificateType": null,
+    "name": "Self"
+  },
+  "name": "nordalog-cert",
+  "requestId": "8ccca26f68e54574a2d3f72c28200d86",
+  "status": "completed",
+  "statusDetails": null,
+  "target": "https://nordalog-kv-prod-16fc.vault.azure.net/certificates/nordalog-cert"
+}
+
+=== 18:15:44 6 Two Ubuntu 24.04 VMs (no public IP, cloud-init) ===
+Selecting "northeurope" may reduce your costs. The region you've selected may cost more for the same services. You can disable this message in the future with the command "az config set core.display_region_identified=false". Learn more at https://go.microsoft.com/fwlink/?linkid=222571 
+
+WARNING: SSH key files '/home/ivan/.ssh/id_rsa' and '/home/ivan/.ssh/id_rsa.pub' have been generated under ~/.ssh to allow SSH access to the VM. If using machines without permanent storage, back up your keys to a safe location.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+Selecting "northeurope" may reduce your costs. The region you've selected may cost more for the same services. You can disable this message in the future with the command "az config set core.display_region_identified=false". Learn more at https://go.microsoft.com/fwlink/?linkid=222571 
+
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+
+=== 18:16:27 7 Standard Load Balancer, health probe, HTTP and HTTPS rules ===
+WARNING: [Coming breaking change] In the coming release, the default behavior will be changed as follows when sku is Standard and zone is not provided: For zonal regions, you will get a zone-redundant IP indicated by zones:["1","2","3"]; For non-zonal regions, you will get a non zone-redundant IP indicated by zones:null.
+{
+  "publicIp": {
+    "ddosSettings": {
+      "protectionMode": "VirtualNetworkInherited"
+    },
+    "etag": "W/\"126be7ad-552b-4b74-9bce-bb9f860a9c4e\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/publicIPAddresses/nordalog-pip-lb-prod",
+    "idleTimeoutInMinutes": 4,
+    "ipAddress": "20.111.23.233",
+    "ipTags": [],
+    "location": "francecentral",
+    "name": "nordalog-pip-lb-prod",
+    "provisioningState": "Succeeded",
+    "publicIPAddressVersion": "IPv4",
+    "publicIPAllocationMethod": "Static",
+    "resourceGroup": "nordalog-rg-prod",
+    "resourceGuid": "d4570aa0-ed3e-4f16-a7f3-08f2dde83fcf",
+    "sku": {
+      "name": "Standard",
+      "tier": "Regional"
+    },
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/publicIPAddresses"
+  }
+}
+{
+  "loadBalancer": {
+    "backendAddressPools": [
+      {
+        "etag": "W/\"b08123d3-70dd-43f2-822f-41b7461206c8\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+        "name": "nordalog-bep-prod",
+        "properties": {
+          "loadBalancerBackendAddresses": [],
+          "provisioningState": "Succeeded"
+        },
+        "resourceGroup": "nordalog-rg-prod",
+        "type": "Microsoft.Network/loadBalancers/backendAddressPools"
+      }
+    ],
+    "frontendIPConfigurations": [
+      {
+        "etag": "W/\"b08123d3-70dd-43f2-822f-41b7461206c8\"",
+        "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/frontendIPConfigurations/nordalog-fe-prod",
+        "name": "nordalog-fe-prod",
+        "properties": {
+          "privateIPAllocationMethod": "Dynamic",
+          "provisioningState": "Succeeded",
+          "publicIPAddress": {
+            "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/publicIPAddresses/nordalog-pip-lb-prod",
+            "resourceGroup": "nordalog-rg-prod"
+          }
+        },
+        "resourceGroup": "nordalog-rg-prod",
+        "type": "Microsoft.Network/loadBalancers/frontendIPConfigurations"
+      }
+    ],
+    "inboundNatPools": [],
+    "inboundNatRules": [],
+    "loadBalancingRules": [],
+    "outboundRules": [],
+    "probes": [],
+    "provisioningState": "Succeeded",
+    "resourceGuid": "38213f02-91cf-42ce-83ff-73b392beb193"
+  }
+}
+{
+  "etag": "W/\"e3bda8e8-ae92-410b-903e-3d5dd629325f\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/probes/nordalog-probe-http",
+  "intervalInSeconds": 15,
+  "name": "nordalog-probe-http",
+  "numberOfProbes": 2,
+  "port": 80,
+  "probeThreshold": 1,
+  "protocol": "Http",
+  "provisioningState": "Succeeded",
+  "requestPath": "/",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/loadBalancers/probes"
+}
+{
+  "backendAddressPool": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "backendAddressPools": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "backendPort": 80,
+  "disableOutboundSnat": false,
+  "enableFloatingIP": false,
+  "enableTcpReset": false,
+  "etag": "W/\"a0836b43-7c88-4218-910e-e30b9f45186c\"",
+  "frontendIPConfiguration": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/frontendIPConfigurations/nordalog-fe-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "frontendPort": 80,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/loadBalancingRules/rule-http",
+  "idleTimeoutInMinutes": 4,
+  "loadDistribution": "Default",
+  "name": "rule-http",
+  "probe": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/probes/nordalog-probe-http",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/loadBalancers/loadBalancingRules"
+}
+{
+  "backendAddressPool": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "backendAddressPools": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "backendPort": 443,
+  "disableOutboundSnat": false,
+  "enableFloatingIP": false,
+  "enableTcpReset": false,
+  "etag": "W/\"443f97ae-79f7-4791-b9a0-7d1904290f54\"",
+  "frontendIPConfiguration": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/frontendIPConfigurations/nordalog-fe-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "frontendPort": 443,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/loadBalancingRules/rule-https",
+  "idleTimeoutInMinutes": 4,
+  "loadDistribution": "Default",
+  "name": "rule-https",
+  "probe": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/probes/nordalog-probe-http",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "protocol": "Tcp",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/loadBalancers/loadBalancingRules"
+}
+{
+  "etag": "W/\"1c93afc6-bbf4-4f93-bd7c-6068b8912e47\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkInterfaces/nordalog-vm1-prodVMNic/ipConfigurations/ipconfignordalog-vm1-prod",
+  "loadBalancerBackendAddressPools": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "name": "ipconfignordalog-vm1-prod",
+  "primary": true,
+  "privateIPAddress": "10.16.1.4",
+  "privateIPAddressVersion": "IPv4",
+  "privateIPAllocationMethod": "Dynamic",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "subnet": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/frontend",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "type": "Microsoft.Network/networkInterfaces/ipConfigurations"
+}
+{
+  "etag": "W/\"359a45b6-f4a3-44e9-8866-c7c7bd0f573c\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkInterfaces/nordalog-vm2-prodVMNic/ipConfigurations/ipconfignordalog-vm2-prod",
+  "loadBalancerBackendAddressPools": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod/backendAddressPools/nordalog-bep-prod",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "name": "ipconfignordalog-vm2-prod",
+  "primary": true,
+  "privateIPAddress": "10.16.1.5",
+  "privateIPAddressVersion": "IPv4",
+  "privateIPAllocationMethod": "Dynamic",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "subnet": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/frontend",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "type": "Microsoft.Network/networkInterfaces/ipConfigurations"
+}
+Load balancer address:
+20.111.23.233
+
+=== 18:17:34 8 Storage: keyless, private endpoint, soft delete, lifecycle ===
+{
+  "accessTier": "Hot",
+  "accountMigrationInProgress": null,
+  "allowBlobPublicAccess": false,
+  "allowCrossTenantReplication": false,
+  "allowSharedKeyAccess": false,
+  "allowSharedKeyAccessForServices": null,
+  "allowedCopyScope": null,
+  "azureFilesIdentityBasedAuthentication": null,
+  "blobRestoreStatus": null,
+  "creationTime": "2026-12-02T18:17:37.364272+00:00",
+  "customDomain": null,
+  "dataCollaborationPolicyProperties": null,
+  "defaultToOAuthAuthentication": null,
+  "dnsEndpointType": null,
+  "dualStackEndpointPreference": null,
+  "enableExtendedGroups": null,
+  "enableHttpsTrafficOnly": true,
+  "enableNfsV3": null,
+  "encryption": {
+    "encryptionIdentity": null,
+    "keySource": "Microsoft.Storage",
+    "keyVaultProperties": null,
+    "requireInfrastructureEncryption": null,
+    "services": {
+      "blob": {
+        "enabled": true,
+        "keyType": "Account",
+        "lastEnabledTime": "2026-12-02T18:17:37.486612+00:00"
+      },
+      "file": {
+        "enabled": true,
+        "keyType": "Account",
+        "lastEnabledTime": "2026-12-02T18:17:37.486612+00:00"
+      },
+      "queue": null,
+      "table": null
+    }
+  },
+  "extendedLocation": null,
+  "failoverInProgress": null,
+  "geoPriorityReplicationStatus": null,
+  "geoReplicationStats": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16",
+  "identity": null,
+  "immutableStorageWithVersioning": null,
+  "isHnsEnabled": null,
+  "isLocalUserEnabled": null,
+  "isSftpEnabled": null,
+  "isSkuConversionBlocked": null,
+  "keyCreationTime": {
+    "key1": "2026-12-02T18:17:37.476455+00:00",
+    "key2": "2026-12-02T18:17:37.476455+00:00"
+  },
+  "keyPolicy": null,
+  "kind": "StorageV2",
+  "largeFileSharesState": null,
+  "lastGeoFailoverTime": null,
+  "location": "francecentral",
+  "minimumTlsVersion": "TLS1_2",
+  "name": "nordalogstprod16",
+  "networkRuleSet": {
+    "bypass": "None",
+    "defaultAction": "Allow",
+    "ipRules": [],
+    "ipv6Rules": [],
+    "resourceAccessRules": null,
+    "virtualNetworkRules": []
+  },
+  "placement": null,
+  "primaryEndpoints": {
+    "blob": "https://nordalogstprod16.blob.core.windows.net/",
+    "dfs": "https://nordalogstprod16.dfs.core.windows.net/",
+    "file": "https://nordalogstprod16.file.core.windows.net/",
+    "internetEndpoints": null,
+    "ipv6Endpoints": null,
+    "microsoftEndpoints": null,
+    "queue": "https://nordalogstprod16.queue.core.windows.net/",
+    "table": "https://nordalogstprod16.table.core.windows.net/",
+    "web": "https://nordalogstprod16.z28.web.core.windows.net/"
+  },
+  "primaryLocation": "francecentral",
+  "privateEndpointConnections": [],
+  "provisioningState": "Succeeded",
+  "publicNetworkAccess": "Disabled",
+  "resourceGroup": "nordalog-rg-prod",
+  "routingPreference": null,
+  "sasPolicy": null,
+  "secondaryEndpoints": null,
+  "secondaryLocation": null,
+  "sku": {
+    "name": "Standard_LRS",
+    "tier": "Standard"
+  },
+  "statusOfPrimary": "available",
+  "statusOfSecondary": null,
+  "storageAccountSkuConversionStatus": null,
+  "systemData": null,
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Storage/storageAccounts",
+  "zones": null
+}
+{
+  "defaultEncryptionScope": null,
+  "deleted": false,
+  "deletedTime": null,
+  "denyEncryptionScopeOverride": null,
+  "enableNfsV3AllSquash": null,
+  "enableNfsV3RootSquash": null,
+  "etag": null,
+  "hasImmutabilityPolicy": false,
+  "hasLegalHold": false,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/blobServices/default/containers/proofs",
+  "immutabilityPolicy": null,
+  "immutableStorageWithVersioning": null,
+  "lastModifiedTime": null,
+  "leaseDuration": null,
+  "leaseState": null,
+  "leaseStatus": null,
+  "legalHold": null,
+  "metadata": null,
+  "name": "proofs",
+  "publicAccess": null,
+  "remainingRetentionDays": 0,
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+  "version": null
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/fileServices/default/shares/dispatchers",
+  "name": "dispatchers",
+  "resourceGroup": "nordalog-rg-prod",
+  "shareQuota": 5,
+  "type": "Microsoft.Storage/storageAccounts/fileServices/shares"
+}
+{
+  "automaticSnapshotPolicyEnabled": null,
+  "changeFeed": null,
+  "containerDeleteRetentionPolicy": null,
+  "cors": {
+    "corsRules": []
+  },
+  "defaultServiceVersion": null,
+  "deleteRetentionPolicy": {
+    "allowPermanentDelete": null,
+    "days": 14,
+    "enabled": true
+  },
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/blobServices/default",
+  "isVersioningEnabled": null,
+  "lastAccessTimeTrackingPolicy": null,
+  "name": "default",
+  "resourceGroup": "nordalog-rg-prod",
+  "restorePolicy": null,
+  "sku": null,
+  "staticWebsite": {
+    "defaultIndexDocumentPath": null,
+    "enabled": false,
+    "errorDocument404Path": null,
+    "indexDocument": null
+  },
+  "systemData": null,
+  "type": "Microsoft.Storage/storageAccounts/blobServices"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/managementPolicies/default",
+  "lastModifiedTime": "2026-12-02T18:18:07.189853+00:00",
+  "name": "DefaultManagementPolicy",
+  "policy": {
+    "rules": [
+      {
+        "definition": {
+          "actions": {
+            "baseBlob": {
+              "delete": null,
+              "enableAutoTierToHotFromCool": null,
+              "tierToArchive": null,
+              "tierToCold": {
+                "daysAfterCreationGreaterThan": null,
+                "daysAfterLastAccessTimeGreaterThan": null,
+                "daysAfterLastTierChangeGreaterThan": null,
+                "daysAfterModificationGreaterThan": 180.0
+              },
+              "tierToCool": {
+                "daysAfterCreationGreaterThan": null,
+                "daysAfterLastAccessTimeGreaterThan": null,
+                "daysAfterLastTierChangeGreaterThan": null,
+                "daysAfterModificationGreaterThan": 30.0
+              },
+              "tierToHot": null
+            },
+            "snapshot": null,
+            "version": null
+          },
+          "filters": {
+            "blobIndexMatch": null,
+            "blobTypes": [
+              "blockBlob"
+            ],
+            "prefixMatch": null
+          }
+        },
+        "enabled": true,
+        "name": "tiering",
+        "type": "Lifecycle"
+      }
+    ]
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": null,
+  "type": "Microsoft.Storage/storageAccounts/managementPolicies"
+}
+{
+  "billingSku": "PayAsYouGo",
+  "customDnsConfigs": [
+    {
+      "fqdn": "nordalogstprod16.blob.core.windows.net",
+      "ipAddresses": [
+        "10.16.2.4"
+      ]
+    }
+  ],
+  "customNetworkInterfaceName": "",
+  "etag": "W/\"77cc4eda-8a8c-435d-b710-4ac131e9f397\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateEndpoints/nordalog-pe-blob-prod",
+  "ipConfigurations": [],
+  "ipVersionType": "IPv4",
+  "location": "francecentral",
+  "manualPrivateLinkServiceConnections": [],
+  "name": "nordalog-pe-blob-prod",
+  "networkInterfaces": [
+    {
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkInterfaces/nordalog-pe-blob-prod.nic.59a942b2-a445-429c-97f9-ce80669ff662",
+      "resourceGroup": "nordalog-rg-prod"
+    }
+  ],
+  "privateLinkServiceConnections": [
+    {
+      "etag": "W/\"77cc4eda-8a8c-435d-b710-4ac131e9f397\"",
+      "groupIds": [
+        "blob"
+      ],
+      "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateEndpoints/nordalog-pe-blob-prod/privateLinkServiceConnections/nordalog-pe-blob",
+      "name": "nordalog-pe-blob",
+      "privateLinkServiceConnectionState": {
+        "actionsRequired": "None",
+        "description": "Auto-Approved",
+        "status": "Approved"
+      },
+      "privateLinkServiceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "nordalog-rg-prod",
+      "type": "Microsoft.Network/privateEndpoints/privateLinkServiceConnections"
+    }
+  ],
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "subnet": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod/subnets/backend",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Network/privateEndpoints"
+}
+{
+  "etag": "356f7196-d95c-47dc-b948-dd155731b10e",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net",
+  "location": "global",
+  "maxNumberOfRecordSets": 25000,
+  "maxNumberOfVirtualNetworkLinks": 1000,
+  "maxNumberOfVirtualNetworkLinksWithRegistration": 100,
+  "name": "privatelink.blob.core.windows.net",
+  "numberOfRecordSets": 1,
+  "numberOfVirtualNetworkLinks": 0,
+  "numberOfVirtualNetworkLinksWithRegistration": 0,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Network/privateDnsZones"
+}
+{
+  "etag": "\"800643e6-0000-0100-0000-6b10613e0000\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/virtualNetworkLinks/nordalog-dnslink",
+  "location": "global",
+  "name": "nordalog-dnslink",
+  "provisioningState": "Succeeded",
+  "registrationEnabled": false,
+  "resolutionPolicy": "Default",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+  "virtualNetwork": {
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod",
+    "resourceGroup": "nordalog-rg-prod"
+  },
+  "virtualNetworkLinkState": "Completed"
+}
+{
+  "etag": "W/\"c494e579-7f99-4d6b-b105-ff7e613ec04b\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateEndpoints/nordalog-pe-blob-prod/privateDnsZoneGroups/default",
+  "name": "default",
+  "privateDnsZoneConfigs": [
+    {
+      "name": "blob",
+      "privateDnsZoneId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net",
+      "recordSets": [
+        {
+          "fqdn": "nordalogstprod16.privatelink.blob.core.windows.net",
+          "ipAddresses": [
+            "10.16.2.4"
+          ],
+          "provisioningState": "Succeeded",
+          "recordSetName": "nordalogstprod16",
+          "recordType": "A",
+          "ttl": 10
+        }
+      ]
+    }
+  ],
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:20:11.913099+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/providers/Microsoft.Authorization/roleAssignments/a4c21974-bcb3-478e-9026-27b5d66f3927",
+  "name": "a4c21974-bcb3-478e-9026-27b5d66f3927",
+  "principalId": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "principalType": "User",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:20:12.425560+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:20:18.532557+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/providers/Microsoft.Authorization/roleAssignments/dce26675-a757-41e3-a122-ef4ac9246107",
+  "name": "dce26675-a757-41e3-a122-ef4ac9246107",
+  "principalId": "8eeb01a5-b750-46f9-a315-ae1b69249fb5",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:20:19.018991+00:00"
+}
+{
+  "condition": null,
+  "conditionVersion": null,
+  "createdBy": null,
+  "createdOn": "2026-12-02T18:20:23.992583+00:00",
+  "delegatedManagedIdentityResourceId": null,
+  "description": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16/providers/Microsoft.Authorization/roleAssignments/3b6ffe08-b739-4dcf-8634-2a6a92950172",
+  "name": "3b6ffe08-b739-4dcf-8634-2a6a92950172",
+  "principalId": "e7f25b38-cee7-4803-ad42-6892427e4960",
+  "principalType": "ServicePrincipal",
+  "resourceGroup": "nordalog-rg-prod",
+  "roleDefinitionId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "scope": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogstprod16",
+  "systemData": null,
+  "type": "Microsoft.Authorization/roleAssignments",
+  "updatedBy": "ff56314d-71e2-47e3-bf6e-028f31c789b7",
+  "updatedOn": "2026-12-02T18:20:24.489588+00:00"
+}
+
+=== 18:20:27 9 Container Apps (autoscaling dispatcher tool) ===
+WARNING: The default value of '--logs-destination' will be changed to 'azure-monitor' from 'log-analytics' in a future release. To know more about the Breaking Change, please visit https://github.com/Azure/azure-cli-extensions/pull/10473.
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: 
+Container Apps environment created. To deploy a container app, use: az containerapp create --help
+
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.App/managedEnvironments/nordalog-cae-prod",
+  "location": "France Central",
+  "name": "nordalog-cae-prod",
+  "properties": {
+    "appInsightsConfiguration": null,
+    "appLogsConfiguration": {
+      "destination": "log-analytics",
+      "logAnalyticsConfiguration": {
+        "customerId": "ac1957be-73c2-418d-b00e-bd5e90ac9119",
+        "dynamicJsonColumns": false,
+        "sharedKey": null
+      }
+    },
+    "availabilityZones": null,
+    "customDomainConfiguration": {
+      "certificateKeyVaultProperties": null,
+      "certificatePassword": null,
+      "certificateValue": null,
+      "customDomainVerificationId": "8D9FE7905898316B627215EFD609A7908FB8AC642D34CAC84BA52A164EA1D451",
+      "dnsSuffix": null,
+      "expirationDate": null,
+      "subjectName": null,
+      "thumbprint": null
+    },
+    "daprAIConnectionString": null,
+    "daprAIInstrumentationKey": null,
+    "daprConfiguration": {
+      "version": null
+    },
+    "defaultDomain": "icycliff-80de3434.francecentral.azurecontainerapps.io",
+    "diskEncryptionConfiguration": null,
+    "environmentMode": "Express",
+    "eventStreamEndpoint": "https://francecentral.azurecontainerapps.dev/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/managedEnvironments/nordalog-cae-prod/eventstream",
+    "infrastructureResourceGroup": null,
+    "ingressConfiguration": null,
+    "kedaConfiguration": {
+      "version": null
+    },
+    "openTelemetryConfiguration": null,
+    "peerAuthentication": {
+      "mtls": {
+        "enabled": false
+      }
+    },
+    "peerTrafficConfiguration": {
+      "encryption": {
+        "enabled": false
+      }
+    },
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled",
+    "vnetConfiguration": null,
+    "workloadProfiles": [
+      {
+        "enableFips": false,
+        "name": "Consumption",
+        "workloadProfileType": "Consumption"
+      }
+    ],
+    "zoneRedundant": false
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:20:36.5153104",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:20:36.5153104",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.App/managedEnvironments"
+}
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+/ Running ..| Running ..\ Running ..- Running ../ Running ..| Running ..[KWARNING: 
+Container app created. Access your app at https://nordalog-ca-prod.icycliff-80de3434.francecentral.azurecontainerapps.io/
+
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.App/containerapps/nordalog-ca-prod",
+  "location": "France Central",
+  "name": "nordalog-ca-prod",
+  "properties": {
+    "configuration": {
+      "activeRevisionsMode": "Single",
+      "dapr": null,
+      "identitySettings": [],
+      "ingress": {
+        "additionalPortMappings": null,
+        "allowInsecure": false,
+        "clientCertificateMode": null,
+        "corsPolicy": null,
+        "customDomains": null,
+        "exposedPort": null,
+        "external": true,
+        "fqdn": "nordalog-ca-prod.icycliff-80de3434.francecentral.azurecontainerapps.io",
+        "ipSecurityRestrictions": null,
+        "stickySessions": null,
+        "targetPort": 80,
+        "targetPortHttpScheme": null,
+        "traffic": null,
+        "transport": "Http"
+      },
+      "maxInactiveRevisions": null,
+      "registries": null,
+      "revisionTransitionThreshold": null,
+      "runtime": null,
+      "secrets": null,
+      "service": null,
+      "targetLabel": null
+    },
+    "customDomainVerificationId": "8D9FE7905898316B627215EFD609A7908FB8AC642D34CAC84BA52A164EA1D451",
+    "environmentId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.App/managedEnvironments/nordalog-cae-prod",
+    "eventStreamEndpoint": "https://francecentral.azurecontainerapps.dev/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/containerApps/nordalog-ca-prod/eventstream",
+    "latestRevisionFqdn": "nordalog-ca-prod.icycliff-80de3434.francecentral.azurecontainerapps.io",
+    "latestRevisionName": "nordalog-ca-prod--latest",
+    "managedEnvironmentId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.App/managedEnvironments/nordalog-cae-prod",
+    "outboundIpAddresses": null,
+    "patchingMode": "Automatic",
+    "provisioningState": "Succeeded",
+    "runningStatus": "Running",
+    "template": {
+      "containers": [
+        {
+          "image": "mcr.microsoft.com/k8se/quickstart:latest",
+          "imageType": "ContainerImage",
+          "name": "nordalog-ca-prod",
+          "resources": {
+            "cpu": 0.25,
+            "memory": "0.5Gi"
+          }
+        }
+      ],
+      "customMetricsSettings": null,
+      "initContainers": null,
+      "revisionSuffix": null,
+      "scale": {
+        "cooldownPeriod": null,
+        "maxReplicas": 5,
+        "minReplicas": 1,
+        "pollingInterval": null,
+        "rules": [
+          {
+            "http": {
+              "metadata": {
+                "concurrentRequests": ""
+              }
+            },
+            "name": "http-rule"
+          }
+        ]
+      },
+      "serviceBinds": null,
+      "terminationGracePeriodSeconds": null,
+      "volumes": null
+    },
+    "workloadProfileName": "Consumption"
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:20:48.7429958",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:20:48.7429958",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.App/containerApps"
+}
+Container app address:
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+nordalog-ca-prod.icycliff-80de3434.francecentral.azurecontainerapps.io
+
+=== 18:21:09 10 Azure Monitor Agent and Data Collection Rule ===
+{
+  "dataFlows": [
+    {
+      "destinations": [
+        "la"
+      ],
+      "streams": [
+        "Microsoft-Perf",
+        "Microsoft-Syslog"
+      ]
+    }
+  ],
+  "dataSources": {
+    "performanceCounters": [
+      {
+        "counterSpecifiers": [
+          "\\Processor(*)\\% Processor Time",
+          "\\Memory(*)\\% Used Memory"
+        ],
+        "name": "perf",
+        "samplingFrequencyInSeconds": 60,
+        "streams": [
+          "Microsoft-Perf"
+        ]
+      }
+    ],
+    "syslog": [
+      {
+        "facilityNames": [
+          "auth",
+          "daemon",
+          "syslog"
+        ],
+        "logLevels": [
+          "Warning",
+          "Error",
+          "Critical",
+          "Alert",
+          "Emergency"
+        ],
+        "name": "sys",
+        "streams": [
+          "Microsoft-Syslog"
+        ]
+      }
+    ]
+  },
+  "destinations": {
+    "logAnalytics": [
+      {
+        "name": "la",
+        "workspaceId": "ac1957be-73c2-418d-b00e-bd5e90ac9119",
+        "workspaceResourceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod"
+      }
+    ]
+  },
+  "etag": "\"480528ea-0000-0e00-0000-6b10619a0000\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionRules/nordalog-dcr-prod",
+  "immutableId": "dcr-a0c2e425d61e4591b63059262cfc237b",
+  "location": "francecentral",
+  "name": "nordalog-dcr-prod",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:21:11.4644109Z",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:21:11.4644109Z",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/dataCollectionRules"
+}
+{
+  "autoUpgradeMinorVersion": true,
+  "enableAutomaticUpgrade": true,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm1-prod/extensions/AzureMonitorLinuxAgent",
+  "location": "francecentral",
+  "name": "AzureMonitorLinuxAgent",
+  "provisioningState": "Succeeded",
+  "publisher": "Microsoft.Azure.Monitor",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Compute/virtualMachines/extensions",
+  "typeHandlerVersion": "1.45",
+  "typePropertiesType": "AzureMonitorLinuxAgent"
+}
+{
+  "dataCollectionRuleId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionRules/nordalog-dcr-prod",
+  "etag": "\"48058af1-0000-0e00-0000-6b1061c50000\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm1-prod/providers/Microsoft.Insights/dataCollectionRuleAssociations/dcra-vm1",
+  "name": "dcra-vm1",
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:21:55.5492903Z",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:21:55.5492903Z",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/dataCollectionRuleAssociations"
+}
+{
+  "autoUpgradeMinorVersion": true,
+  "enableAutomaticUpgrade": true,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm2-prod/extensions/AzureMonitorLinuxAgent",
+  "location": "francecentral",
+  "name": "AzureMonitorLinuxAgent",
+  "provisioningState": "Succeeded",
+  "publisher": "Microsoft.Azure.Monitor",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Compute/virtualMachines/extensions",
+  "typeHandlerVersion": "1.45",
+  "typePropertiesType": "AzureMonitorLinuxAgent"
+}
+{
+  "dataCollectionRuleId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionRules/nordalog-dcr-prod",
+  "etag": "\"4805aff8-0000-0e00-0000-6b1061f00000\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm2-prod/providers/Microsoft.Insights/dataCollectionRuleAssociations/dcra-vm2",
+  "name": "dcra-vm2",
+  "resourceGroup": "nordalog-rg-prod",
+  "systemData": {
+    "createdAt": "2026-12-02T18:22:37.9808243Z",
+    "createdBy": "ivrabac@algebra.hr",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-12-02T18:22:37.9808243Z",
+    "lastModifiedBy": "ivrabac@algebra.hr",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Insights/dataCollectionRuleAssociations"
+}
+
+=== 18:22:40 11 Network Watcher, VNet flow logs, Traffic Analytics ===
+{
+  "accessTier": "Hot",
+  "accountMigrationInProgress": null,
+  "allowBlobPublicAccess": false,
+  "allowCrossTenantReplication": false,
+  "allowSharedKeyAccess": null,
+  "allowSharedKeyAccessForServices": null,
+  "allowedCopyScope": null,
+  "azureFilesIdentityBasedAuthentication": null,
+  "blobRestoreStatus": null,
+  "creationTime": "2026-12-02T18:22:43.331549+00:00",
+  "customDomain": null,
+  "dataCollaborationPolicyProperties": null,
+  "defaultToOAuthAuthentication": null,
+  "dnsEndpointType": null,
+  "dualStackEndpointPreference": null,
+  "enableExtendedGroups": null,
+  "enableHttpsTrafficOnly": true,
+  "enableNfsV3": null,
+  "encryption": {
+    "encryptionIdentity": null,
+    "keySource": "Microsoft.Storage",
+    "keyVaultProperties": null,
+    "requireInfrastructureEncryption": null,
+    "services": {
+      "blob": {
+        "enabled": true,
+        "keyType": "Account",
+        "lastEnabledTime": "2026-12-02T18:22:43.443191+00:00"
+      },
+      "file": {
+        "enabled": true,
+        "keyType": "Account",
+        "lastEnabledTime": "2026-12-02T18:22:43.443191+00:00"
+      },
+      "queue": null,
+      "table": null
+    }
+  },
+  "extendedLocation": null,
+  "failoverInProgress": null,
+  "geoPriorityReplicationStatus": null,
+  "geoReplicationStats": null,
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogflowprod16",
+  "identity": null,
+  "immutableStorageWithVersioning": null,
+  "isHnsEnabled": null,
+  "isLocalUserEnabled": null,
+  "isSftpEnabled": null,
+  "isSkuConversionBlocked": null,
+  "keyCreationTime": {
+    "key1": "2026-12-02T18:22:43.441608+00:00",
+    "key2": "2026-12-02T18:22:43.441608+00:00"
+  },
+  "keyPolicy": null,
+  "kind": "StorageV2",
+  "largeFileSharesState": null,
+  "lastGeoFailoverTime": null,
+  "location": "francecentral",
+  "minimumTlsVersion": "TLS1_2",
+  "name": "nordalogflowprod16",
+  "networkRuleSet": {
+    "bypass": "None",
+    "defaultAction": "Allow",
+    "ipRules": [],
+    "ipv6Rules": [],
+    "resourceAccessRules": null,
+    "virtualNetworkRules": []
+  },
+  "placement": null,
+  "primaryEndpoints": {
+    "blob": "https://nordalogflowprod16.blob.core.windows.net/",
+    "dfs": "https://nordalogflowprod16.dfs.core.windows.net/",
+    "file": "https://nordalogflowprod16.file.core.windows.net/",
+    "internetEndpoints": null,
+    "ipv6Endpoints": null,
+    "microsoftEndpoints": null,
+    "queue": "https://nordalogflowprod16.queue.core.windows.net/",
+    "table": "https://nordalogflowprod16.table.core.windows.net/",
+    "web": "https://nordalogflowprod16.z28.web.core.windows.net/"
+  },
+  "primaryLocation": "francecentral",
+  "privateEndpointConnections": [],
+  "provisioningState": "Succeeded",
+  "publicNetworkAccess": null,
+  "resourceGroup": "nordalog-rg-prod",
+  "routingPreference": null,
+  "sasPolicy": null,
+  "secondaryEndpoints": null,
+  "secondaryLocation": null,
+  "sku": {
+    "name": "Standard_LRS",
+    "tier": "Standard"
+  },
+  "statusOfPrimary": "available",
+  "statusOfSecondary": null,
+  "storageAccountSkuConversionStatus": null,
+  "systemData": null,
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Storage/storageAccounts",
+  "zones": null
+}
+[
+  {
+    "etag": "W/\"32ce1635-2a7c-4bda-b13d-562c5e321de0\"",
+    "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkWatchers/NetworkWatcher_francecentral",
+    "location": "francecentral",
+    "name": "NetworkWatcher_francecentral",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "nordalog-rg-prod",
+    "runningOperationIds": [],
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    },
+    "type": "Microsoft.Network/networkWatchers"
+  }
+]
+{
+  "enabled": true,
+  "enabledFilteringCriteria": "",
+  "etag": "W/\"42abd80c-9d94-4766-bf16-d362526cef34\"",
+  "flowAnalyticsConfiguration": {
+    "networkWatcherFlowAnalyticsConfiguration": {
+      "enabled": true,
+      "trafficAnalyticsInterval": 10,
+      "workspaceId": "ac1957be-73c2-418d-b00e-bd5e90ac9119",
+      "workspaceRegion": "francecentral",
+      "workspaceResourceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod"
+    }
+  },
+  "format": {
+    "type": "FlowLogJSON",
+    "version": 2
+  },
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkWatchers/NetworkWatcher_francecentral/flowLogs/nordalog-flowlog-prod",
+  "location": "francecentral",
+  "name": "nordalog-flowlog-prod",
+  "provisioningState": "Succeeded",
+  "recordTypes": "",
+  "resourceGroup": "nordalog-rg-prod",
+  "retentionPolicy": {
+    "days": 7,
+    "enabled": true
+  },
+  "storageId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Storage/storageAccounts/nordalogflowprod16",
+  "targetResourceGuid": "17a6addc-6584-4b60-9414-c851ed3fdc03",
+  "targetResourceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/virtualNetworks/nordalog-vnet-prod",
+  "type": "Microsoft.Network/networkWatchers/flowLogs"
+}
+
+=== 18:23:45 12 Action group, alerts, budget, diagnostic settings ===
+{
+  "armRoleReceivers": [],
+  "automationRunbookReceivers": [],
+  "azureAppPushReceivers": [],
+  "azureFunctionReceivers": [],
+  "emailReceivers": [
+    {
+      "emailAddress": "ivrabac@algebra.hr",
+      "name": "admin",
+      "status": "Enabled",
+      "useCommonAlertSchema": false
+    }
+  ],
+  "enabled": true,
+  "eventHubReceivers": [],
+  "groupShortName": "nordalogag",
+  "id": "/subscriptions/831F5961-09AF-4BB2-AAD6-C78C5EE44B18/resourceGroups/nordalog-rg-prod/providers/microsoft.insights/actionGroups/nordalog-ag-prod",
+  "itsmReceivers": [],
+  "location": "Global",
+  "logicAppReceivers": [],
+  "name": "nordalog-ag-prod",
+  "resourceGroup": "nordalog-rg-prod",
+  "smsReceivers": [],
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Insights/ActionGroups",
+  "voiceReceivers": [],
+  "webhookReceivers": []
+}
+{
+  "actions": [
+    {
+      "actionGroupId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/microsoft.insights/actionGroups/nordalog-ag-prod"
+    }
+  ],
+  "criteria": {
+    "allOf": [
+      {
+        "criterionType": "StaticThresholdCriterion",
+        "metricName": "Percentage CPU",
+        "name": "cond0",
+        "operator": "GreaterThan",
+        "threshold": 80.0,
+        "timeAggregation": "Average"
+      }
+    ],
+    "odata.type": "Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria"
+  },
+  "enabled": true,
+  "evaluationFrequency": "PT1M",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/metricAlerts/nordalog-alert-cpu-prod",
+  "location": "global",
+  "name": "nordalog-alert-cpu-prod",
+  "resourceGroup": "nordalog-rg-prod",
+  "scopes": [
+    "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm1-prod",
+    "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm2-prod"
+  ],
+  "severity": 2,
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "targetResourceRegion": "francecentral",
+  "targetResourceType": "Microsoft.Compute/virtualMachines",
+  "type": "Microsoft.Insights/metricAlerts",
+  "windowSize": "PT5M"
+}
+{
+  "actions": [
+    {
+      "actionGroupId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/microsoft.insights/actionGroups/nordalog-ag-prod"
+    }
+  ],
+  "criteria": {
+    "allOf": [
+      {
+        "criterionType": "StaticThresholdCriterion",
+        "metricName": "DipAvailability",
+        "name": "cond0",
+        "operator": "LessThan",
+        "threshold": 100.0,
+        "timeAggregation": "Average"
+      }
+    ],
+    "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria"
+  },
+  "enabled": true,
+  "evaluationFrequency": "PT1M",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/metricAlerts/nordalog-alert-lb-prod",
+  "location": "global",
+  "name": "nordalog-alert-lb-prod",
+  "resourceGroup": "nordalog-rg-prod",
+  "scopes": [
+    "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/loadBalancers/nordalog-lb-prod"
+  ],
+  "severity": 2,
+  "tags": {
+    "okruzenje": "prod",
+    "vlasnik": "ivrabac@algebra.hr"
+  },
+  "type": "Microsoft.Insights/metricAlerts",
+  "windowSize": "PT5M"
+}
+{
+  "eTag": "\"1dd828a51744ad8\"",
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/Microsoft.Consumption/budgets/nordalog-budget-prod",
+  "name": "nordalog-budget-prod",
+  "properties": {
+    "amount": 5.0,
+    "category": "Cost",
+    "filter": {},
+    "notifications": {
+      "a50": {
+        "contactEmails": [
+          "ivrabac@algebra.hr"
+        ],
+        "contactGroups": [],
+        "contactRoles": [],
+        "enabled": true,
+        "operator": "GreaterThan",
+        "threshold": 50.0,
+        "thresholdType": "Actual"
+      },
+      "a80": {
+        "contactEmails": [
+          "ivrabac@algebra.hr"
+        ],
+        "contactGroups": [],
+        "contactRoles": [],
+        "enabled": true,
+        "operator": "GreaterThan",
+        "threshold": 80.0,
+        "thresholdType": "Actual"
+      },
+      "f100": {
+        "contactEmails": [
+          "ivrabac@algebra.hr"
+        ],
+        "contactGroups": [],
+        "contactRoles": [],
+        "enabled": true,
+        "operator": "GreaterThan",
+        "threshold": 100.0,
+        "thresholdType": "Forecasted"
+      }
+    },
+    "timeGrain": "Monthly",
+    "timePeriod": {
+      "endDate": "2027-06-30T00:00:00Z",
+      "startDate": "2026-12-01T00:00:00Z"
+    }
+  },
+  "type": "Microsoft.Consumption/budgets"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/providers/microsoft.insights/diagnosticSettings/nordalog-activity-to-law",
+  "location": "global",
+  "logs": [
+    {
+      "category": "Administrative",
+      "enabled": true
+    },
+    {
+      "category": "Policy",
+      "enabled": true
+    },
+    {
+      "category": "Security",
+      "enabled": true
+    }
+  ],
+  "name": "nordalog-activity-to-law",
+  "type": "Microsoft.Insights/diagnosticSettings",
+  "workspaceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/microsoft.network/loadbalancers/nordalog-lb-prod/providers/microsoft.insights/diagnosticSettings/nordalog-diag-lb",
+  "logs": [],
+  "metrics": [
+    {
+      "category": "AllMetrics",
+      "enabled": true,
+      "retentionPolicy": {
+        "days": 0,
+        "enabled": false
+      },
+      "timeGrain": "PT1M"
+    }
+  ],
+  "name": "nordalog-diag-lb",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Insights/diagnosticSettings",
+  "workspaceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourcegroups/nordalog-rg-prod/providers/microsoft.keyvault/vaults/nordalog-kv-prod-16fc/providers/microsoft.insights/diagnosticSettings/nordalog-diag-kv",
+  "logs": [
+    {
+      "category": "AuditEvent",
+      "enabled": true,
+      "retentionPolicy": {
+        "days": 0,
+        "enabled": false
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "category": "AllMetrics",
+      "enabled": true,
+      "retentionPolicy": {
+        "days": 0,
+        "enabled": false
+      },
+      "timeGrain": "PT1M"
+    }
+  ],
+  "name": "nordalog-diag-kv",
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Insights/diagnosticSettings",
+  "workspaceId": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.OperationalInsights/workspaces/nordalog-log-prod"
+}
+
+=== 18:24:22 13 Tag any auto-created resources that miss the mandatory tags ===
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net/virtualNetworkLinks/nordalog-dnslink/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": null
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionRules/nordalog-dcr-prod/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm1-prod/extensions/AzureMonitorLinuxAgent/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Compute/virtualMachines/nordalog-vm2-prod/extensions/AzureMonitorLinuxAgent/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Network/networkWatchers/NetworkWatcher_francecentral/flowLogs/nordalog-flowlog-prod/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionEndpoints/NWTA-ac1957be-73c2-418d-b00e-bd5e90ITV6U6/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+{
+  "id": "/subscriptions/831f5961-09af-4bb2-aad6-c78c5ee44b18/resourceGroups/nordalog-rg-prod/providers/Microsoft.Insights/dataCollectionRules/NWTA-ac1957be-73c2-418d-b00e-bd5e90ac9119MBQ1PZ/providers/Microsoft.Resources/tags/default",
+  "name": "default",
+  "properties": {
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  "resourceGroup": "nordalog-rg-prod",
+  "type": "Microsoft.Resources/tags"
+}
+
+=== 18:25:12 14 Final evidence outputs ===
+{
+  "environmentName": "AzureCloud",
+  "homeTenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "id": "831f5961-09af-4bb2-aad6-c78c5ee44b18",
+  "isDefault": true,
+  "managedByTenants": [],
+  "name": "Azure for Students",
+  "state": "Enabled",
+  "tenantId": "028904dd-47e0-4832-9029-7341512c6aa6",
+  "user": {
+    "cloudShellID": true,
+    "name": "ivrabac@algebra.hr",
+    "type": "user"
+  }
+}
+Name                                                            ResourceGroup     Location       Type                                                   Status
+--------------------------------------------------------------  ----------------  -------------  -----------------------------------------------------  ---------
+nordalog-id-razvoj                                              nordalog-rg-prod  francecentral  Microsoft.ManagedIdentity/userAssignedIdentities       Succeeded
+nordalog-id-dispeceri                                           nordalog-rg-prod  francecentral  Microsoft.ManagedIdentity/userAssignedIdentities       Succeeded
+nordalog-id-podrska                                             nordalog-rg-prod  francecentral  Microsoft.ManagedIdentity/userAssignedIdentities       Succeeded
+nordalog-id-admini                                              nordalog-rg-prod  francecentral  Microsoft.ManagedIdentity/userAssignedIdentities       Succeeded
+nordalog-pip-nat-prod                                           nordalog-rg-prod  francecentral  Microsoft.Network/publicIPAddresses                    Succeeded
+nordalog-nat-prod                                               nordalog-rg-prod  francecentral  Microsoft.Network/natGateways                          Succeeded
+nordalog-nsg-frontend-prod                                      nordalog-rg-prod  francecentral  Microsoft.Network/networkSecurityGroups                Succeeded
+nordalog-nsg-backend-prod                                       nordalog-rg-prod  francecentral  Microsoft.Network/networkSecurityGroups                Succeeded
+nordalog-nsg-management-prod                                    nordalog-rg-prod  francecentral  Microsoft.Network/networkSecurityGroups                Succeeded
+nordalog-vnet-prod                                              nordalog-rg-prod  francecentral  Microsoft.Network/virtualNetworks                      Succeeded
+nordalog-log-prod                                               nordalog-rg-prod  francecentral  Microsoft.OperationalInsights/workspaces               Succeeded
+nordalog-kv-prod-16fc                                           nordalog-rg-prod  francecentral  Microsoft.KeyVault/vaults                              Succeeded
+nordalog-vm1-prodVMNic                                          nordalog-rg-prod  francecentral  Microsoft.Network/networkInterfaces                    Succeeded
+nordalog-vm1-prod                                               nordalog-rg-prod  francecentral  Microsoft.Compute/virtualMachines                      Succeeded
+nordalog-vm1-prod_OsDisk_1_d90e125b691e4a6f94fcc8a22161bb20     NORDALOG-RG-PROD  francecentral  Microsoft.Compute/disks                                Succeeded
+nordalog-vm2-prodVMNic                                          nordalog-rg-prod  francecentral  Microsoft.Network/networkInterfaces                    Succeeded
+nordalog-vm2-prod                                               nordalog-rg-prod  francecentral  Microsoft.Compute/virtualMachines                      Succeeded
+nordalog-vm2-prod_OsDisk_1_fb7b6f079f684128af016339e6dd2bc1     NORDALOG-RG-PROD  francecentral  Microsoft.Compute/disks                                Succeeded
+nordalog-pip-lb-prod                                            nordalog-rg-prod  francecentral  Microsoft.Network/publicIPAddresses                    Succeeded
+nordalog-lb-prod                                                nordalog-rg-prod  francecentral  Microsoft.Network/loadBalancers                        Succeeded
+nordalogstprod16                                                nordalog-rg-prod  francecentral  Microsoft.Storage/storageAccounts                      Succeeded
+nordalog-pe-blob-prod                                           nordalog-rg-prod  francecentral  Microsoft.Network/privateEndpoints                     Succeeded
+nordalog-pe-blob-prod.nic.59a942b2-a445-429c-97f9-ce80669ff662  nordalog-rg-prod  francecentral  Microsoft.Network/networkInterfaces                    Succeeded
+privatelink.blob.core.windows.net                               nordalog-rg-prod  global         Microsoft.Network/privateDnsZones                      Succeeded
+privatelink.blob.core.windows.net/nordalog-dnslink              nordalog-rg-prod  global         Microsoft.Network/privateDnsZones/virtualNetworkLinks  Succeeded
+nordalog-cae-prod                                               nordalog-rg-prod  francecentral  Microsoft.App/managedEnvironments                      Succeeded
+nordalog-ca-prod                                                nordalog-rg-prod  francecentral  Microsoft.App/containerApps                            Succeeded
+nordalog-dcr-prod                                               nordalog-rg-prod  francecentral  Microsoft.Insights/dataCollectionRules                 Succeeded
+nordalog-vm1-prod/AzureMonitorLinuxAgent                        nordalog-rg-prod  francecentral  Microsoft.Compute/virtualMachines/extensions           Succeeded
+nordalog-vm2-prod/AzureMonitorLinuxAgent                        nordalog-rg-prod  francecentral  Microsoft.Compute/virtualMachines/extensions           Succeeded
+nordalogflowprod16                                              nordalog-rg-prod  francecentral  Microsoft.Storage/storageAccounts                      Succeeded
+NetworkWatcher_francecentral                                    nordalog-rg-prod  francecentral  Microsoft.Network/networkWatchers                      Succeeded
+NetworkWatcher_francecentral/nordalog-flowlog-prod              nordalog-rg-prod  francecentral  Microsoft.Network/networkWatchers/flowLogs             Succeeded
+NWTA-ac1957be-73c2-418d-b00e-bd5e90ITV6U6                       nordalog-rg-prod  francecentral  Microsoft.Insights/dataCollectionEndpoints             Succeeded
+NWTA-ac1957be-73c2-418d-b00e-bd5e90ac9119MBQ1PZ                 nordalog-rg-prod  francecentral  Microsoft.Insights/dataCollectionRules                 Succeeded
+nordalog-ag-prod                                                nordalog-rg-prod  global         Microsoft.Insights/actiongroups                        Succeeded
+nordalog-alert-cpu-prod                                         nordalog-rg-prod  global         Microsoft.Insights/metricalerts                        Succeeded
+nordalog-alert-lb-prod                                          nordalog-rg-prod  global         Microsoft.Insights/metricalerts                        Succeeded
+[
+  {
+    "name": "nordalog-id-razvoj",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-id-dispeceri",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-id-podrska",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-id-admini",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-pip-nat-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-nat-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-nsg-frontend-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-nsg-backend-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-nsg-management-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vnet-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-log-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-kv-prod-16fc",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm1-prodVMNic",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm1-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm1-prod_OsDisk_1_d90e125b691e4a6f94fcc8a22161bb20",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm2-prodVMNic",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm2-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm2-prod_OsDisk_1_fb7b6f079f684128af016339e6dd2bc1",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-pip-lb-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-lb-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalogstprod16",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-pe-blob-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-pe-blob-prod.nic.59a942b2-a445-429c-97f9-ce80669ff662",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "privatelink.blob.core.windows.net",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "privatelink.blob.core.windows.net/nordalog-dnslink",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-cae-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-ca-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-dcr-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm1-prod/AzureMonitorLinuxAgent",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-vm2-prod/AzureMonitorLinuxAgent",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalogflowprod16",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "NetworkWatcher_francecentral",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "NetworkWatcher_francecentral/nordalog-flowlog-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "NWTA-ac1957be-73c2-418d-b00e-bd5e90ITV6U6",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "NWTA-ac1957be-73c2-418d-b00e-bd5e90ac9119MBQ1PZ",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-ag-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-alert-cpu-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  },
+  {
+    "name": "nordalog-alert-lb-prod",
+    "tags": {
+      "okruzenje": "prod",
+      "vlasnik": "ivrabac@algebra.hr"
+    }
+  }
+]
+
+=== 18:25:18 DONE ===
