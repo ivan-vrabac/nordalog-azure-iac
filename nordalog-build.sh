@@ -68,7 +68,7 @@ az network nat gateway create -g $RG -n nordalog-nat-prod -l $LOC --public-ip-ad
 for t in frontend backend management; do
   az network nsg create -g $RG -n nordalog-nsg-$t-prod -l $LOC --tags $TAGS
 done
-rule() { az network nsg rule create -g $RG --nsg-name nordalog-nsg-$1-prod -n $2 --priority $3 --access $4 --direction Inbound --protocol Tcp --source-address-prefixes $5 --source-port-ranges '*' --destination-address-prefixes '*' --destination-port-ranges $6; }
+rule() { az network nsg rule create -g $RG --nsg-name nordalog-nsg-$1-prod -n $2 --priority $3 --access $4 --direction Inbound --protocol Tcp --source-address-prefixes $5 --source-port-ranges '*' --destination-address-prefixes '*' --destination-port-ranges "${@:6}"; }
 rule frontend Allow-HTTP-HTTPS 100 Allow Internet 80 443
 rule frontend Allow-SSH-from-management 110 Allow 10.16.3.0/24 22
 rule frontend Deny-SSH-RDP-Internet 200 Deny Internet 22 3389
