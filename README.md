@@ -1,6 +1,6 @@
 # NordaLog d.o.o. - Azure environment as code
 
-Author: Ivan Vrabac, ivrabac@algebra.hr, Algebra Bernays University, course project IRUO 2026/2027
+Author: Ivan Vrabac, ivrabac@algebra.hr, Algebra Bernays University, course project ARUO 2026/2027
 
 ## What it builds
 
